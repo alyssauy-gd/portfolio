@@ -4,16 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home | Portfolio</title>
-
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
     <link rel="stylesheet" href="./index.css" />
     <script src="./script.js" defer></script>
   </head>
   <body>
     <header>
       <nav class="navbar">
-        <a href="index.html" class="logo">Portfolio</a>
+        <a href="#home" class="logo">Portfolio</a>
 
-        <ul class="nav-links">
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          &#9776;
+        </button>
+
+        <ul class="nav-links" id="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -62,64 +72,66 @@
       <section id="projects">
         <h2>My Projects</h2>
         <p>Here are some of the projects I've worked on:</p>
-        <div class="gallery">
-          <figure>
-            <img src="img/projects/project1.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project2.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project3.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project4.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project5.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project6.jpg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project7.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project8.png" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project9.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project10.png" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project11.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project12.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project13.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project14.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project15.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project16.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project17.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project18.jpeg" loading="lazy" />
-          </figure>
-          <figure>
-            <img src="img/projects/project19.jpg" loading="lazy" />
-          </figure>
+        <div class="gallery-scroll">
+          <div class="gallery">
+            <figure>
+              <img src="img/projects/project1.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project2.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project3.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project4.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project5.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project6.jpg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project7.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project8.png" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project9.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project10.png" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project11.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project12.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project13.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project14.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project15.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project16.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project17.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project18.jpeg" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="img/projects/project19.jpg" loading="lazy" />
+            </figure>
+          </div>
         </div>
         <dialog id="lightbox" class="lightbox">
           <button class="lb-btn lb-close" aria-label="Close">&times;</button>

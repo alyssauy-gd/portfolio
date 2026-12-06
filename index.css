@@ -49,6 +49,7 @@ main section {
   position: fixed;
   top: 0;
   width: 100%;
+  z-index: 10;
   background: #00000071;
   display: flex;
   justify-content: space-between;
@@ -69,16 +70,6 @@ main section {
 
 .nav-links {
   display: flex;
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
   gap: 1.5rem;
   list-style: none;
 }
@@ -276,4 +267,74 @@ footer {
   text-align: center;
   background: #00000071;
   color: white;
+}
+
+.nav-toggle,
+.nav-toggle:hover {
+  display: none;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle,
+  .nav-toggle:hover {
+    display: block;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    background: #000000e6;
+    font-size: 1.5rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .gallery {
+    columns: 2;
+  }
+
+  .profile-pic {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    aspect-ratio: 7 / 10;
+  }
+
+  .gallery-scroll {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border: 1px solid #ffffff33;
+    border-radius: 10px;
+    background: #00000055;
+  }
+
+  .gallery {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery {
+    columns: 1;
+  }
 }

@@ -92,3 +92,24 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
     timer = setTimeout(() => (btn.textContent = label), 1500);
   });
 });
+
+const toggle = document.querySelector(".nav-toggle");
+const menu = document.querySelector(".nav-links");
+
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open);
+}
+
+toggle.addEventListener("click", () => {
+  setMenu(!menu.classList.contains("open"));
+});
+
+// Close after picking a link
+links.forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
