@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @font-face {
   font-family: "Kingred";
   src: url("./fonts/kingred.otf") format("opentype");
@@ -38,6 +42,10 @@ body {
 
 /* Navigation */
 .navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #00000071;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -73,7 +81,7 @@ body {
 
 .nav-links a {
   color: white;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .nav-links a:hover {
@@ -89,21 +97,140 @@ main {
 
 section {
   padding: 3rem 0;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 section h2,
 section h1 {
   font-family: "Kingred", sans-serif;
   text-transform: uppercase;
+  font-size: 2.5rem;
 }
 
 section p {
   font-family: "Franklin Gotchic", sans-serif;
+  text-align: justify;
+  font-size: 1.3rem;
 }
 
 h1,
 h2 {
   margin-bottom: 1rem;
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.profile-pic {
+  width: 350px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 10px; /* use 50% for a circle */
+  flex-shrink: 0; /* stops the text from squeezing the image */
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+@media (max-width: 1000px) {
+  .about-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+#projects {
+  max-width: 1000px;
+}
+
+.gallery {
+  columns: 3;
+  column-gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gallery figure {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gallery img:hover {
+  transform: translateY(-10px);
+  -webkit-box-shadow: 0px 0px 43px 10px #d20159;
+  box-shadow: 0px 0px 43px 10px #d20159;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: transparent;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lb-btn {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.lb-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.lb-close {
+  top: 1rem;
+  right: 1rem;
+}
+.lb-prev {
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lb-next {
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* Button */
@@ -123,8 +250,11 @@ button:hover {
 
 /* Footer */
 footer {
-  padding: 1.5rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
   text-align: center;
-  /* background: #222; */
+  background: #00000071;
   color: white;
 }

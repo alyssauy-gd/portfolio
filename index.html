@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="My personal website" />
-    <title>Portfolio</title>
+    <title>Home | Portfolio</title>
 
     <link rel="stylesheet" href="./index.css" />
-    <script src="./js/script.js" defer></script>
+    <script src="./script.js" defer></script>
   </head>
   <body>
     <header>
       <nav class="navbar">
-        <a href="/" class="logo">Portfolio</a>
+        <a href="index.html" class="logo">Portfolio</a>
 
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -24,18 +24,109 @@
 
     <main>
       <section id="home">
-        <h1>Hello, World!</h1>
-        <p>Welcome to my website.</p>
+        <h1>Welcome to My Portfolio</h1>
       </section>
 
       <section id="about">
-        <h2>About</h2>
-        <p>A little bit about me.</p>
+        <h2>About Me</h2>
+        <div class="about-content">
+          <img
+            src="./img/about.jpeg"
+            alt="Photo of Alyssa"
+            class="profile-pic"
+          />
+          <div class="about-text">
+            <p>
+              Hello! My name is Alyssa Uy, a graphic designer with almost 3
+              years of experience in the creative field. My love for the arts
+              started when I was young, then turned into a passion for the
+              digital arts and has transformed into a profession centered on
+              creating impactful visuals.
+            </p>
+
+            <p>
+              My expertise lies in designing various projects, ranging from
+              illustrations to digital marketing.
+            </p>
+
+            <p>
+              I am motivated by a constant thirst for knowledge, visuals, and
+              creativity. I believe that exceptional design involves creating
+              stunning visuals that impress and compel the viewer. My aim is to
+              bring about a positive influence through my work.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section id="projects">
-        <h2>Projects</h2>
-        <p>Some of my recent work.</p>
+        <h2>My Projects</h2>
+        <p>Here are some of the projects I've worked on:</p>
+        <div class="gallery">
+          <figure>
+            <img src="img/projects/project1.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project2.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project3.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project4.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project5.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project6.jpg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project7.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project8.png" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project9.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project10.png" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project11.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project12.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project13.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project14.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project15.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project16.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project17.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project18.jpeg" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="img/projects/project19.jpg" loading="lazy" />
+          </figure>
+        </div>
+        <dialog id="lightbox" class="lightbox">
+          <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+          <button class="lb-btn lb-prev" aria-label="Previous">&#10094;</button>
+          <img src="" alt="" />
+          <button class="lb-btn lb-next" aria-label="Next">&#10095;</button>
+        </dialog>
       </section>
 
       <section id="contact">
@@ -45,7 +136,7 @@
     </main>
 
     <footer>
-      <p>&copy; 2026 Alyssa Teresa M. Uy. All rights reserved.</p>
+      <p>&copy; 2024 Alyssa Teresa M. Uy. All rights reserved.</p>
     </footer>
   </body>
 </html>

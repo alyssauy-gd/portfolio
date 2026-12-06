@@ -1,0 +1,77 @@
+const sections = document.querySelectorAll("main section");
+const links = document.querySelectorAll(".nav-links a, .logo");
+
+//Scroll to the section when a nav link is clicked
+links.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+});
+
+//Highlight the nav link of the section in view
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${entry.target.id}`,
+          );
+        });
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -50% 0px" },
+);
+
+sections.forEach((section) => {
+  observer.observe(section);
+});
+
+const images = [...document.querySelectorAll(".gallery img")];
+const lightbox = document.querySelector("#lightbox");
+const lightboxImg = lightbox.querySelector("img");
+let current = 0;
+
+function show(index) {
+  current = (index + images.length) % images.length; // wraps around
+  lightboxImg.src = images[current].src;
+  lightboxImg.alt = images[current].alt;
+}
+
+images.forEach((img, i) => {
+  img.addEventListener("click", () => {
+    show(i);
+    lightbox.showModal();
+  });
+});
+
+lightbox
+  .querySelector(".lb-next")
+  .addEventListener("click", () => show(current + 1));
+lightbox
+  .querySelector(".lb-prev")
+  .addEventListener("click", () => show(current - 1));
+lightbox
+  .querySelector(".lb-close")
+  .addEventListener("click", () => lightbox.close());
+
+// Click the dark area around the image to close
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) lightbox.close();
+});
+
+// Arrow keys (Esc closes on its own)
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.open) return;
+  if (e.key === "ArrowRight") show(current + 1);
+  if (e.key === "ArrowLeft") show(current - 1);
+});
