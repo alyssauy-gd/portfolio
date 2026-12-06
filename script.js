@@ -113,3 +113,30 @@ links.forEach((link) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setMenu(false);
 });
+
+let startX = 0;
+let startY = 0;
+let tracking = false;
+
+lightbox.addEventListener(
+  "touchstart",
+  (e) => {
+    tracking = e.touches.length === 1; // ignore pinch zoom
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  },
+  { passive: true },
+);
+
+lightbox.addEventListener("touchend", (e) => {
+  if (!tracking) return;
+  tracking = false;
+
+  const dx = e.changedTouches[0].clientX - startX;
+  const dy = e.changedTouches[0].clientY - startY;
+
+  // only count clear horizontal swipes
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+
+  show(dx < 0 ? current + 1 : current - 1);
+});
