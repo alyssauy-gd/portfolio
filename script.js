@@ -75,3 +75,20 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") show(current + 1);
   if (e.key === "ArrowLeft") show(current - 1);
 });
+
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  const label = btn.textContent.trim();
+  let timer;
+
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = "Copied!";
+    } catch {
+      btn.textContent = "Couldn't copy";
+    }
+
+    clearTimeout(timer);
+    timer = setTimeout(() => (btn.textContent = label), 1500);
+  });
+});
