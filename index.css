@@ -331,6 +331,17 @@ footer {
   .gallery {
     margin-top: 0;
   }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 5px;
+    text-align: center;
+    background: #00000071;
+    color: white;
+    font-size: 8px;
+  }
 }
 
 @media (max-width: 480px) {
