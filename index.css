@@ -338,3 +338,18 @@ footer {
     columns: 1;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal > :not(dialog) {
+    opacity: 0;
+    transform: translateY(60px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .reveal.visible > :not(dialog) {
+    opacity: 1;
+    transform: none;
+  }
+}

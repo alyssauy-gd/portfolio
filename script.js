@@ -140,3 +140,20 @@ lightbox.addEventListener("touchend", (e) => {
 
   show(dx < 0 ? current + 1 : current - 1);
 });
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target); // animate only once
+      }
+    });
+  },
+  { rootMargin: "0px 0px -10% 0px" },
+);
+
+sections.forEach((section) => {
+  section.classList.add("reveal");
+  revealObserver.observe(section);
+});
